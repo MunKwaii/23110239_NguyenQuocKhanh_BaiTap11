@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            margin: 0;
+        }
+
+        header {
+            background: #4a90e2;
+            color: #fff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .welcome {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .role {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            margin: 6px 0;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #4a90e2;
+            color: #fff;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #357ab8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Demo App</h2>
+    <nav>
+        <a th:href="@{/}" >Trang chủ</a>
+        <a th:href="@{/products/new}" sec:authorize="hasRole('ADMIN')">Thêm sản phẩm</a>
+        <a th:href="@{/login}" sec:authorize="!isAuthenticated()">Đăng nhập</a>
+        <a th:href="@{/logout}" sec:authorize="isAuthenticated()">Đăng xuất</a>
+    </nav>
+</header>
+
+<main>
+    <p class="welcome" sec:authorize="isAuthenticated()">
+        Xin chào <strong><span sec:authentication="name">user</span></strong>!
+        <br/>
+        <span class="role">Quyền của bạn:
+            <span sec:authentication="principal.authorities"></span>
+        </span>
+    </p>
+
+    <p sec:authorize="!isAuthenticated()">Bạn chưa đăng nhập.</p>
+
+    <div sec:authorize="hasRole('ADMIN')">
+        <a class="btn" th:href="@{/products/new}">➕ Thêm sản phẩm</a>
+    </div>
+</main>
+
+</body>
+</html>
